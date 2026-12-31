@@ -10,6 +10,8 @@ Keep live network speeds, CPU and memory use, disk activity, and traffic totals 
 
 ## Quick start
 
+Prefer a trusted mirror or download cache available in your region. If none is available, use the GitHub Releases link above. For a mirrored executable, compare its SHA-256 hash with the `digest` for the matching release asset. [Official release metadata for the latest version](https://api.github.com/repos/Fracizz/windows-monitor-x/releases/latest)
+
 1. Download and run `windows-monitor-x.exe` on 64-bit Windows 10 version 1703 or later, or Windows 11. The app runs as your Windows user and opens a separate manager window for live readings and settings.
 2. Closing the manager keeps monitoring active. To reopen it, run the executable again or choose **Open Manager** from the tray or panel context menu. Drag the floating panel to move it and snap it to screen edges. Click the tray icon to show or hide it.
 3. In the manager, click **Edit Metrics**. Choose metrics, drag to reorder them, and click **Apply** when you are happy with the preview.
@@ -21,7 +23,7 @@ Keep live network speeds, CPU and memory use, disk activity, and traffic totals 
 - **Refresh and sign-in.** The default refresh interval is one second. You can choose two, three, or five seconds, set the panel to stay on top, or enable **Run at Sign-in** to start monitoring when your Windows user signs in. Update the startup path through the same setting if you move the executable. Use the manager to reset total traffic or exit the app.
 - **Export monitoring records.** Turn on **Record History** in the manager to collect samples at the current refresh interval. Recording is off by default. Choose **Export** in the manager or use the context menu to save the last seven days of available samples as JSON (column names and units listed once, one array per sample) or CSV (opens directly in spreadsheet apps). Pick the format with the file type or extension. Pausing recording or restarting the app preserves unexpired samples.
 - **Language.** Choose English, Simplified Chinese, or **Use System Language** in **Settings → Language** (设置 → 语言). The default follows Windows. Changes take effect immediately and are saved.
-- **Version and updates.** Use **About** to see the version or visit GitHub. **Settings → Check for Updates** verifies the SHA-256 of the release download before replacing the executable and restarting. The executable's directory must be writable.
+- **Version and updates.** Use **About** to see the version or visit GitHub. **Settings → Check for Updates** uses your Windows proxy settings to reach GitHub Releases and verifies the download's SHA-256 before replacing the executable and restarting. The executable's directory must be writable.
 
 ## Screenshots
 
@@ -43,6 +45,8 @@ Keep live network speeds, CPU and memory use, disk activity, and traffic totals 
 ## Packaging
 
 On Windows, build with Rust, MSVC Build Tools, and the Windows SDK.
+
+Prefer a trusted mirror or cache available in your region for toolchain and dependency downloads. With rustup, set `RUSTUP_DIST_SERVER` to your toolchain mirror. For Cargo dependencies, configure crates.io source replacement in your user-level Cargo configuration. Use the official sources when a regional mirror is unavailable. [Rustup mirror settings](https://rust-lang.github.io/rustup/environment-variables.html) · [Cargo source replacement](https://doc.rust-lang.org/cargo/reference/source-replacement.html)
 
 ```powershell
 .\scripts\package.ps1
