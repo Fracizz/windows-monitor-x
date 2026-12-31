@@ -439,7 +439,7 @@ enum Cover {
 
 /// 判断前台窗口是否盖住任务栏所在显示器，以及它与面板的上下关系。
 ///
-/// 微信截图的覆盖层只有 `WS_EX_TOPMOST`（不是工具窗口、也无所有者），样式上与全屏游戏无异，
+/// 有些截图覆盖层只有 `WS_EX_TOPMOST`（缺少工具窗口标记、无所有者），样式上与全屏游戏无异，
 /// 而且 Explorer 同样会因它撤掉任务栏的置顶。真正需要隐藏面板的只有面板会浮在其上的全屏应用；
 /// 已经压在置顶面板之上的窗口本就挡住了面板，隐藏只会让面板在截图结束后晚一拍才出现（看起来闪一下）。
 /// 此时保持原状：不隐藏、不换槽、不转浮窗。
@@ -508,9 +508,9 @@ fn covers_bar_monitor(bar: HWND, window: HWND) -> bool {
         && frame.bottom >= display.bottom
 }
 
-/// 截图工具（PixPin、Snipaste 等）打开时会盖一层全屏置顶、不在任务栏显示按钮的窗口，
+/// 有些截图工具会创建全屏置顶、且在任务栏没有按钮的覆盖层，
 /// 它不是全屏应用，不能据此隐藏面板，否则面板会在截图开始时消失、结束时又出现，看起来像闪烁。
-/// 样式认不出的覆盖层（如微信截图）由 [`foreground_cover`] 按 z 序兜底。
+/// 样式认不出的覆盖层由 [`foreground_cover`] 按 z 序判断。
 fn screen_overlay(window: HWND) -> bool {
     let style = unsafe { GetWindowLongPtrW(window, GWL_EXSTYLE) };
     if style & WS_EX_TOPMOST.0 as isize == 0 || style & WS_EX_APPWINDOW.0 as isize != 0 {
